@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeHub - Learn Coding</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: white;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #11182b;
+}
+
+.logo {
+    color: #00e5ff;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #00e5ff;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero span {
+    color: #00e5ff;
+}
+
+.hero p {
+    color: #aaa;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background: #00c8e8;
+    color: #08111e;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: white;
+}
+
+.courses {
+    padding: 40px 8%;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.card {
+    background: #18233b;
+    padding: 30px;
+    border-radius: 12px;
+    width: 260px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: #223454;
+}
+
+.card h3 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.editor {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    height: 180px;
+    background: #101827;
+    color: #00ff9d;
+    border: 1px solid #334;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    font-size: 15px;
+}
+
+iframe {
+    width: 100%;
+    height: 220px;
+    background: white;
+    border: none;
+    border-radius: 8px;
+}
+
+footer {
+    text-align: center;
+    background: #11182b;
+    padding: 25px;
+    margin-top: 40px;
+    color: #aaa;
+}
+
+@media(max-width: 600px) {
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">CodeHub</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#editor">Editor</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <h1>Learn <span>Programming</span></h1>
+    <p>Learn coding, build projects and create your future.</p>
+    <button class="btn" onclick="startLearning()">
+        Start Learning
+    </button>
+</section>
+
+<section class="courses" id="courses">
+    <h2>Our Coding Courses</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>HTML</h3>
+            <p>Learn website structure and create web pages.</p>
+        </div>
+
+        <div class="card">
+            <h3>CSS</h3>
+            <p>Design beautiful websites with modern styles.</p>
+        </div>
+
+        <div class="card">
+            <h3>JavaScript</h3>
+            <p>Make websites interactive and dynamic.</p>
+        </div>
+    </div>
+</section>
+
+<section class="editor" id="editor">
+    <h2>Try Your Code</h2>
+
+    <textarea id="code"><h1>Hello World!</h1>
+<p>Welcome to CodeHub.</p>
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    color: blue;
+}
+</style></textarea>
+
+    <button class="btn" onclick="runCode()">Run Code ▶</button>
+
+    <h2 style="margin:25px">Output</h2>
+    <iframe id="output" title="Code output"></iframe>
+</section>
+
+<footer>
+    <p>© 2026 CodeHub | Learn. Code. Create.</p>
+</footer>
+
+<script>
+function startLearning() {
+    document.getElementById("courses")
+        .scrollIntoView({behavior: "smooth"});
+}
+
+function runCode() {
+    const code = document.getElementById("code").value;
+    const output = document.getElementById("output");
+
+    output.srcdoc = code;
+}
+
+runCode();
+</script>
+
+</body>
+</html>
